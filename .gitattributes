@@ -1,0 +1,2 @@
+assets/js/static-data.js filter=lfs diff=lfs merge=lfs -text
+data/canonical/*.json filter=lfs diff=lfs merge=lfs -text

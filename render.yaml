@@ -1,0 +1,7 @@
+services:
+    - type: web
+      name: l2wiki
+      env: node
+      buildCommand: npm install
+      startCommand: npm start
+      gitLFS: true
