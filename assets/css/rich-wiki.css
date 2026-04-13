@@ -533,6 +533,23 @@
     gap: 14px;
 }
 
+@media (max-width: 768px) {
+    [data-wiki-article][data-article-id='contacts'] .rich-block--table .wiki-rich-table tbody {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    [data-wiki-article][data-article-id='contacts'] .rich-block--table .wiki-rich-table tbody tr {
+        padding: 12px;
+    }
+
+    [data-wiki-article][data-article-id='contacts'] .rich-block--table .wiki-rich-table tbody td:nth-child(3) a {
+        word-break: break-word;
+        overflow-wrap: break-word;
+        max-width: 100%;
+    }
+}
+
 [data-wiki-article][data-article-id='contacts'] .rich-block--table .wiki-rich-table tbody tr {
     display: grid;
     gap: 10px;
