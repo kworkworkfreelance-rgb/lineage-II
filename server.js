@@ -20,11 +20,38 @@ const STATIC_DATA_PATH = path.join(__dirname, 'assets', 'js', 'static-data.js');
 
 const loadStaticData = () => {
     try {
-        const content = fs.readFileSync(STATIC_DATA_PATH, 'utf8');
+        let content = fs.readFileSync(STATIC_DATA_PATH, 'utf8');
         const startIdx = content.indexOf('{');
-        const endIdx = content.lastIndexOf('}');
-        const jsonStr = content.substring(startIdx, endIdx + 1);
-        const data = JSON.parse(jsonStr);
+        let endIdx = content.lastIndexOf('}');
+        let jsonStr = content.substring(startIdx, endIdx + 1);
+
+        let data;
+        try {
+            data = JSON.parse(jsonStr);
+        } catch (parseError) {
+            console.log('⚠️ JSON invalid, trying to fix...');
+            // Ищем правильную закрывающую скобку
+            for (let i = jsonStr.length - 1; i >= 0; i--) {
+                if (jsonStr[i] === '}') {
+                    const candidate = jsonStr.substring(0, i + 1);
+                    try {
+                        data = JSON.parse(candidate);
+                        console.log('✅ JSON fixed on the fly!');
+                        // Сохраняем исправленный файл
+                        const fixedContent = content.substring(0, startIdx) + candidate;
+                        fs.writeFileSync(STATIC_DATA_PATH, fixedContent, 'utf8');
+                        break;
+                    } catch (e2) {
+                        continue;
+                    }
+                }
+            }
+            if (!data) {
+                console.error('❌ Cannot fix JSON automatically');
+                return null;
+            }
+        }
+
         console.log(
             `✅ Loaded static-data.js: ${Object.keys(data.articles || {}).length} articles, ${Object.keys(data.sections || {}).length} sections`
         );
