@@ -2,6 +2,9 @@ services:
     - type: web
       name: l2wiki
       env: node
-      buildCommand: npm install
+      buildCommand: |
+          git pull origin main
+          npm install
+          node fix-static-data.js
       startCommand: npm start
       gitLFS: true
